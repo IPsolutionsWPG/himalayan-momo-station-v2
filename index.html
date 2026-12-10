@@ -59,7 +59,7 @@ img,video,svg{max-width:100%;height:auto}
 <section class="visit" id="visit" aria-labelledby="visit-title"><div class="wrap visit-inner">
 <div class="visit-title"><p class="overline light"><span class="long-rule"></span>Visit the station</p><h2 id="visit-title" aria-label="Find us on Portage.">Find us on<br><em>Portage.</em></h2></div>
 <div class="visit-copy"><h3>Himalayan Momo Station</h3><p>500 Portage Avenue<br>Winnipeg, MB R3C 3X1</p><ul class="hours-list"><li data-day="Monday"><span>Monday</span><span>Closed</span></li><li data-day="Tuesday"><span>Tuesday</span><span>11 a.m.–7 p.m.</span></li><li data-day="Wednesday"><span>Wednesday</span><span>11 a.m.–7 p.m.</span></li><li data-day="Thursday"><span>Thursday</span><span>11 a.m.–7 p.m.</span></li><li data-day="Friday"><span>Friday</span><span>11 a.m.–8 p.m.</span></li><li data-day="Saturday"><span>Saturday</span><span>12–8 p.m.</span></li><li data-day="Sunday"><span>Sunday</span><span>12–8 p.m.</span></li></ul><p data-open-status></p><a class="under" rel="noopener" target="_blank" href="https://www.google.com/maps/dir/?api=1&amp;destination=Himalayan+Momo+Station%2C+500+Portage+Avenue%2C+Winnipeg%2C+MB">Get directions</a></div>
-<div class="visit-copy"><h3>Talk to the kitchen</h3><p><a href="tel:+12044165566">204-416-5566</a></p><a class="under" href="tel:+12044165566">Call to reserve</a> <button type="button" data-copy-number>Copy number</button> <span data-copy-msg aria-live="polite"></span><a class="under enquiry" href="mailto:himalayan.momostation@gmail.com?subject=Catering%20or%20wholesale%20enquiry">Catering &amp; wholesale enquiries: himalayan.momostation@gmail.com</a></div>
+<div class="visit-copy"><h3>Talk to the kitchen</h3><p><a href="tel:+12044165566">204-416-5566</a></p><a class="under" href="tel:+12044165566">Call to reserve</a><a class="under enquiry" href="mailto:himalayan.momostation@gmail.com?subject=Catering%20or%20wholesale%20enquiry">Catering &amp; wholesale enquiries: himalayan.momostation@gmail.com</a></div>
 </div></section>
 </main>
 <footer class="wrap footer"><span>Himalayan Momo Station</span><small></small></footer>
@@ -139,7 +139,7 @@ try {
 } catch { /* The menu also works when browser storage is unavailable. */ }
 function pickCount() {return [...picks.values()].reduce((a,b)=>a+b,0);}
 function updateBadge() {
-  el('pick-count').textContent=pickCount();
+  el('pick-count').textContent=pickCount();document.querySelectorAll('[data-pick-count]').forEach(e=>e.textContent=pickCount()?'('+pickCount()+')':'');
   el('open-picks').setAttribute('aria-label','Your picks, '+pickCount()+' items');
 }
 function changePick(id,delta) {
